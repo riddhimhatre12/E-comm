@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-light bg-light px-3">
+    <a class="navbar-brand" href="website.html">← Back to Home</a>
+    <div class="ms-auto d-flex gap-2">
+      <button id="btnRefresh" class="btn btn-sm btn-outline-secondary"><i class="fas fa-rotate"></i> Refresh</button>
+    </div>
+  </nav>
+  <div class="container py-4">
+    <h2 class="mb-4">My Wishlist</h2>
+    <div id="list" class="row g-3"></div>
+    <div id="empty" class="text-muted">Loading...</div>
+  </div>
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    const PLACEHOLDER_IMG = 'https://via.placeholder.com/600x400?text=Image+unavailable';
+    async function postJSON(url, payload) {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(()=>({}));
+      if (!res.ok) throw new Error(data.message || 'Request failed');
+      return data;
+    }
+    async function deleteJSON(url){
+      const res = await fetch(url, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Request failed');
+      return true;
+    }
+    function attachImgFallback(img){
+      if(!img) return;
+      img.addEventListener('error', function(){
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = '1';
+        img.src = PLACEHOLDER_IMG;
+        img.alt = (img.alt||'') + ' (image unavailable)';
+      });
+    }
+    async function load() {
+      const res = await fetch(API_BASE + '/wishlist');
+      const items = await res.json();
+      const list = document.getElementById('list');
+      const empty = document.getElementById('empty');
+      list.innerHTML = '';
+      if (!items.length) { empty.textContent = 'Your wishlist is empty.'; return; }
+      empty.textContent = '';
+      items.forEach((it) => {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6 col-lg-4';
+        col.innerHTML = `
+          <div class="card h-100 shadow-sm">
+            <img class="card-img-top" alt="${it.title}" src="${(it.img||'').trim()||PLACEHOLDER_IMG}" loading="lazy" />
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${it.title}</h5>
+              <p class="card-text text-muted small mb-3">Added on ${new Date(it.createdAt || Date.now()).toLocaleString()}</p>
+              <div class="mt-auto d-flex gap-2">
+                <a href="product.html?title=${encodeURIComponent(it.title)}" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye me-1"></i>View</a>
+                <button class="btn btn-sm btn-primary btn-move-cart" data-id="${it.id}" data-title="${it.title}"><i class="fas fa-cart-plus me-1"></i>Move to Cart</button>
+                <button class="btn btn-sm btn-outline-danger btn-remove-wish" data-id="${it.id}"><i class="fas fa-trash"></i> Remove</button>
+              </div>
+            </div>
+          </div>`;
+        list.appendChild(col);
+        col.querySelectorAll('img').forEach(attachImgFallback);
+      });
+      // wire up move-to-cart buttons
+      document.querySelectorAll('.btn-move-cart').forEach((btn)=>{
+        btn.addEventListener('click', async (e)=>{
+          e.preventDefault();
+          const title = btn.getAttribute('data-title') || 'Unknown Item';
+          const id = btn.getAttribute('data-id');
+          const orig = btn.innerHTML; btn.disabled = true;
+          try {
+            await postJSON(API_BASE + '/cart', { title });
+            if (id) { try { await deleteJSON(API_BASE + '/wishlist/' + id); } catch {} }
+            btn.innerHTML = '<i class="fas fa-check me-1"></i>Moved';
+            setTimeout(()=>{ load(); }, 600);
+            return;
+          }
+          catch { btn.innerHTML = '<i class="fas fa-xmark me-1"></i>Failed'; }
+          finally { setTimeout(()=>{ btn.disabled=false; btn.innerHTML=orig; }, 1200); }
+        });
+      });
+      // wire up remove from wishlist
+      document.querySelectorAll('.btn-remove-wish').forEach((btn)=>{
+        btn.addEventListener('click', async (e)=>{
+          e.preventDefault();
+          const id = btn.getAttribute('data-id');
+          const orig = btn.innerHTML; btn.disabled = true;
+          try { await deleteJSON(API_BASE + '/wishlist/' + id); btn.innerHTML = '<i class="fas fa-check me-1"></i>Removed'; setTimeout(()=>load(), 600); return; }
+          catch { btn.innerHTML = '<i class="fas fa-xmark me-1"></i>Failed'; }
+          finally { setTimeout(()=>{ btn.disabled=false; btn.innerHTML=orig; }, 1200); }
+        });
+      });
+    }
+    document.getElementById('btnRefresh').addEventListener('click', (e)=>{ e.preventDefault(); load(); });
+    load().catch(() => { document.getElementById('empty').textContent = 'Failed to load wishlist.'; });
+  </script>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</html>

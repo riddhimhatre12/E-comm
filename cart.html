@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-light bg-light px-3">
+    <a class="navbar-brand" href="website.html">← Back to Home</a>
+    <div class="ms-auto d-flex gap-2">
+      <button id="btnClear" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i> Clear Cart</button>
+      <button id="btnRefresh" class="btn btn-sm btn-outline-secondary"><i class="fas fa-rotate"></i> Refresh</button>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h2 class="mb-3">My Cart</h2>
+    <div id="empty" class="text-muted">Loading...</div>
+    <div id="list" class="row g-3"></div>
+    <div id="summary" class="mt-4 card d-none">
+      <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+        <div>
+          <div class="h5 mb-1">Subtotal: <span id="subtotal">₹0</span></div>
+          <div class="text-muted small">Prices include all applicable taxes</div>
+        </div>
+        <div class="mt-3 mt-md-0">
+          <a href="#" class="btn btn-primary disabled" tabindex="-1" aria-disabled="true"><i class="fas fa-lock me-1"></i>Checkout (Coming Soon)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:3000/api';
+    const PLACEHOLDER_IMG = 'https://via.placeholder.com/600x400?text=Image+unavailable';
+    function attachImgFallback(img){ if(!img) return; img.addEventListener('error', ()=>{ if(img.dataset.fallbackApplied) return; img.dataset.fallbackApplied='1'; img.src=PLACEHOLDER_IMG; }); }
+    function moneyINR(n){ return '₹' + Number(n||0).toLocaleString('en-IN'); }
+    async function patchJSON(url, payload){
+      const res = await fetch(url, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await res.json().catch(()=>({}));
+      if (!res.ok) throw new Error(data.message||'Request failed');
+      return data;
+    }
+    async function deleteJSON(url){
+      const res = await fetch(url, { method: 'DELETE' });
+      if (!res.ok) throw new Error('Request failed');
+      return true;
+    }
+
+    async function load(){
+      const empty = document.getElementById('empty');
+      const list = document.getElementById('list');
+      const summary = document.getElementById('summary');
+      list.innerHTML = '';
+      empty.textContent = 'Loading...';
+      try {
+        const res = await fetch(API_BASE + '/cart');
+        const items = await res.json();
+        if (!Array.isArray(items) || items.length === 0) {
+          empty.textContent = 'Your cart is empty.';
+          return;
+        }
+        empty.textContent = '';
+        let subtotal = 0;
+        items.forEach((it)=>{
+          const qty = Number(it.qty||1);
+          const unit = Number(it.price||0);
+          const line = (isNaN(unit)?0:unit) * (isNaN(qty)?1:qty);
+          subtotal += line;
+          const col = document.createElement('div');
+          col.className = 'col-12 col-md-6 col-lg-4';
+          const href = `product.html?title=${encodeURIComponent(it.title)}${it.price?`&price=${encodeURIComponent(it.price)}`:''}`;
+          col.innerHTML = `
+            <div class=\"card h-100 shadow-sm\">\n              <img class=\"card-img-top\" src=\"${(it.img||'').trim()?it.img:PLACEHOLDER_IMG}\" alt=\"${it.title}\" loading=\"lazy\">\n              <div class=\"card-body d-flex flex-column\">\n                <h5 class=\"card-title\">${it.title}</h5>\n                <div class=\"small text-muted mb-2\">Unit ${it.price? moneyINR(it.price): '—'}</div>\n                <div class=\"d-flex align-items-center gap-2 mb-2\">\n                  <button class=\"btn btn-sm btn-outline-secondary btn-dec\" data-id=\"${it.id}\">−</button>\n                  <input class=\"form-control form-control-sm text-center qty-input\" data-id=\"${it.id}\" style=\"width:70px\" value=\"${qty}\" />\n                  <button class=\"btn btn-sm btn-outline-secondary btn-inc\" data-id=\"${it.id}\">+</button>\n                </div>\n                <div class=\"fw-semibold mb-2\">Line Total: ${moneyINR(line)}</div>\n                <div class=\"mt-auto d-flex gap-2\">\n                  <a class=\"btn btn-sm btn-outline-primary\" href=\"${href}\"><i class=\"fas fa-eye me-1\"></i>View</a>\n                  <button class=\"btn btn-sm btn-outline-danger btn-remove\" data-id=\"${it.id}\"><i class=\"fas fa-trash\"></i> Remove</button>\n                </div>\n              </div>\n            </div>`;
+          list.appendChild(col);
+          col.querySelectorAll('img').forEach(attachImgFallback);
+        });
+        document.getElementById('subtotal').textContent = moneyINR(subtotal);
+        summary.classList.remove('d-none');
+        list.querySelectorAll('.btn-inc').forEach(btn=>btn.addEventListener('click', async ()=>{
+          const id = btn.getAttribute('data-id');
+          const input = list.querySelector(`.qty-input[data-id="${id}"]`);
+          const n = Math.max(1, Number(input.value||1)+1);
+          await patchJSON(`${API_BASE}/cart/${id}`, { qty: n });
+        }));
+        list.querySelectorAll('.btn-dec').forEach(btn=>btn.addEventListener('click', async ()=>{
+          const id = btn.getAttribute('data-id');
+          const input = list.querySelector(`.qty-input[data-id="${id}"]`);
+          const n = Math.max(1, Number(input.value||1)-1);
+          await patchJSON(`${API_BASE}/cart/${id}`, { qty: n });
+          await load();
+        }));
+        list.querySelectorAll('.qty-input').forEach(inp=>inp.addEventListener('change', async ()=>{
+          const id = inp.getAttribute('data-id');
+          let n = Number(inp.value||1); if(!n||n<1) n=1; inp.value = String(n);
+          await patchJSON(`${API_BASE}/cart/${id}`, { qty: n });
+          await load();
+        }));
+        list.querySelectorAll('.btn-remove').forEach(btn=>btn.addEventListener('click', async ()=>{
+          const id = btn.getAttribute('data-id');
+          await deleteJSON(`${API_BASE}/cart/${id}`);
+          await load();
+        }));
+      } catch {
+        empty.textContent = 'Failed to load cart.';
+        summary.classList.add('d-none');
+      }
+    }
+
+    document.getElementById('btnRefresh').addEventListener('click', (e)=>{ e.preventDefault(); load(); });
+    document.getElementById('btnClear').addEventListener('click', async (e)=>{ e.preventDefault(); try { await deleteJSON(API_BASE + '/cart'); } catch {} load(); });
+    load();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
