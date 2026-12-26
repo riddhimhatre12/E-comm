@@ -3,314 +3,270 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Electronics</title>
+  <title>TechShop - Electronics &amp; Gadgets</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top">
+
+<header class="header-main sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container-fluid">
-      <a href="website.html" class="navbar-brand">TechShop</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="website.html">
+        <i class="fas fa-bolt text-warning"></i><span>TechShop</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div id="nav" class="collapse navbar-collapse">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-2 mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link" href="website.html">Home</a></li>
           <li class="nav-item"><a class="nav-link active" href="electronics.html">Electronics</a></li>
+          <li class="nav-item"><a class="nav-link" href="electronics.html?q=smartphone">Mobiles</a></li>
+          <li class="nav-item"><a class="nav-link" href="electronics.html?q=laptop">Laptops</a></li>
         </ul>
-        <form id="searchForm" class="d-flex">
-          <input id="searchInput" class="form-control me-2" type="search" placeholder="Search electronics" aria-label="Search">
-          <button class="btn btn-outline-success" type="submit">Search</button>
+        <form id="searchForm" class="d-flex align-items-stretch search-wrap mx-lg-3 my-2 my-lg-0">
+          <input id="searchInput" class="form-control" type="search" placeholder="Search for products, brands and more..." aria-label="Search">
+          <button class="btn" type="submit"><i class="fas fa-search"></i></button>
         </form>
-        <div class="ms-3 d-flex align-items-center">
-          <a href="wishlist.html" class="text-dark me-3" title="Wishlist" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
-          <a href="cart.html" class="text-dark me-3" title="Cart" aria-label="Cart"><i class="fas fa-shopping-cart"></i></a>
-          <a href="profile.html" class="text-dark" title="Profile" aria-label="Profile"><i class="fas fa-user"></i></a>
+        <div class="ms-auto header-actions d-flex align-items-center gap-2">
+          <a href="wishlist.html" class="icon-link text-white text-decoration-none"><i class="fas fa-heart"></i><span class="d-none d-xl-inline">Wishlist</span></a>
+          <a href="cart.html" class="icon-link text-white text-decoration-none"><i class="fas fa-shopping-cart"></i><span class="badge-count" id="navCartCount">0</span><span class="d-none d-xl-inline">Cart</span></a>
+          <a href="profile.html" class="icon-link text-white text-decoration-none"><i class="fas fa-user-circle"></i><span class="d-none d-xl-inline">Account</span></a>
         </div>
       </div>
     </div>
   </nav>
+</header>
 
-  <div class="container my-5">
-    <h2 class="text-center mb-4">Electronics</h2>
-    <div class="card mb-3">
-      <div class="card-body d-flex flex-column flex-md-row gap-3 align-items-md-end">
-        <div class="d-flex flex-column">
-          <label for="priceMin" class="small text-muted">Min Price</label>
-          <input id="priceMin" type="number" class="form-control form-control-sm" placeholder="e.g. 2000">
-        </div>
-        <div class="d-flex flex-column">
-          <label for="priceMax" class="small text-muted">Max Price</label>
-          <input id="priceMax" type="number" class="form-control form-control-sm" placeholder="e.g. 20000">
-        </div>
-        <div class="d-flex flex-column">
-          <label for="sortBy" class="small text-muted">Sort</label>
-          <select id="sortBy" class="form-select form-select-sm">
-            <option value="relevance">Relevance</option>
-            <option value="priceAsc">Price: Low to High</option>
-            <option value="priceDesc">Price: High to Low</option>
-          </select>
-        </div>
-        <div class="ms-md-auto d-flex gap-2">
-          <button id="btnApplyFilters" class="btn btn-sm btn-primary"><i class="fas fa-filter me-1"></i>Apply</button>
-          <button id="btnResetFilters" class="btn btn-sm btn-outline-secondary">Reset</button>
-        </div>
-      </div>
+<div class="container-fluid px-lg-4 my-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex align-items-center gap-3">
+      <a href="website.html" class="btn btn-outline-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>Back to Home</a>
+      <h4 class="mb-0 section-title" id="pageHeading">All Electronics</h4>
     </div>
-    <div id="grid" class="row g-4 justify-content-center">
-      <!-- Bose -->
-      <div class="col-12 col-sm-6 col-lg-4 d-flex">
-        <div class="card w-100" data-title="Bose Noise Cancelling Headphones">
-          <a class="product-link" href="product.html?title=Bose%20Noise%20Cancelling%20Headphones&img=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FG%2F31%2Fimg24%2FBAUheadphone%2F978x900_nosise_x_bose._SS900_QL85_FMpng_.png&price=29999&video=mN7QCfLZqT8">
-            <img src="https://m.media-amazon.com/images/G/31/img24/BAUheadphone/978x900_nosise_x_bose._SS900_QL85_FMpng_.png" class="card-img-top" alt="Bose Noise Cancelling Headphones">
-          </a>
-          <div class="card-body">
-            <h5 class="card-title">Bose Noise Cancelling Headphones</h5>
-            <div class="d-flex align-items-center mb-2"><span class="h6 mb-0 me-2">₹29,999</span><span class="badge bg-success">Prime</span></div>
-            <p class="card-text">Premium ANC over-ear headphones.</p>
-            <a href="#" class="btn btn-primary btn-add-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <!-- Nirvana -->
-      <div class="col-12 col-sm-6 col-lg-4 d-flex">
-        <div class="card w-100" data-title="Nirvana Wireless Earbuds">
-          <a class="product-link" href="product.html?title=Nirvana%20Wireless%20Earbuds&img=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FG%2F31%2Fimg24%2FBAUheadphone%2F978x900_nirvana._SS900_QL85_.jpg&price=8999&video=RC2C-lg4PaE">
-            <img src="https://m.media-amazon.com/images/G/31/img24/BAUheadphone/978x900_nirvana._SS900_QL85_.jpg" class="card-img-top" alt="Nirvana Wireless Earbuds">
-          </a>
-          <div class="card-body">
-            <h5 class="card-title">Nirvana Wireless Earbuds</h5>
-            <div class="d-flex align-items-center mb-2"><span class="h6 mb-0 me-2">₹8,999</span><span class="badge bg-danger">-20%</span></div>
-            <p class="card-text">Compact earbuds with rich sound.</p>
-            <a href="#" class="btn btn-primary btn-add-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <!-- Connect Pro -->
-      <div class="col-12 col-sm-6 col-lg-4 d-flex">
-        <div class="card w-100" data-title="Connect Pro Headset">
-          <a class="product-link" href="product.html?title=Connect%20Pro%20Headset&img=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FG%2F31%2Fimg24%2FBAUheadphone%2F978X900_GIF_connect_2._CB541064204_.gif&price=12499&video=UpzCuKkveTI">
-            <img src="https://m.media-amazon.com/images/G/31/img24/BAUheadphone/978X900_GIF_connect_2._CB541064204_.gif" class="card-img-top" alt="Connect Pro Headset">
-          </a>
-          <div class="card-body">
-            <h5 class="card-title">Connect Pro Headset</h5>
-            <div class="d-flex align-items-center mb-2"><span class="h6 mb-0 me-2">₹12,499</span><span class="badge bg-info text-dark">Deal</span></div>
-            <p class="card-text">Clear audio for calls and gaming.</p>
-            <a href="#" class="btn btn-primary btn-add-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <!-- Sony XM5 -->
-      <div class="col-12 col-sm-6 col-lg-4 d-flex">
-        <div class="card w-100" data-title="Sony WH-1000XM5">
-          <a class="product-link" href="product.html?title=Sony%20WH-1000XM5&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1519677100203-a0e668c92439%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D60&price=34999&video=mN7QCfLZqT8">
-            <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=1200&auto=format&fit=crop&q=60" class="card-img-top" alt="Sony WH-1000XM5">
-          </a>
-          <div class="card-body">
-            <h5 class="card-title">Sony WH-1000XM5</h5>
-            <div class="d-flex align-items-center mb-2"><span class="h6 mb-0 me-2">₹34,999</span><span class="badge bg-success">Prime</span></div>
-            <p class="card-text">Industry-leading ANC.</p>
-            <a href="#" class="btn btn-primary btn-add-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <!-- AirPods Pro -->
-      <div class="col-12 col-sm-6 col-lg-4 d-flex">
-        <div class="card w-100" data-title="Apple AirPods Pro">
-          <a class="product-link" href="product.html?title=Apple%20AirPods%20Pro&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1588421357574-87938a86fa28%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D60&price=24999&video=RC2C-lg4PaE">
-            <img src="https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=1200&auto=format&fit=crop&q=60" class="card-img-top" alt="Apple AirPods Pro">
-          </a>
-          <div class="card-body">
-            <h5 class="card-title">Apple AirPods Pro</h5>
-            <div class="d-flex align-items-center mb-2"><span class="h6 mb-0 me-2">₹24,999</span><span class="badge bg-info text-dark">Deal</span></div>
-            <p class="card-text">ANC true wireless earbuds.</p>
-            <a href="#" class="btn btn-primary btn-add-cart">Add to Cart</a>
-          </div>
-        </div>
-      </div>
-      <!-- JBL Flip 6 -->
-      <div class="col-12 col-sm-6 col-lg-4 d-flex">
-        <div class="card w-100" data-title="JBL Flip 6 Speaker">
-          <a class="product-link" href="product.html?title=JBL%20Flip%206%20Speaker&img=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1598411486624-8efc1a7284a9%3Fw%3D1200%26auto%3Dformat%26fit%3Dcrop%26q%3D60&price=7999&video=UpzCuKkveTI">
-            <img src="https://images.unsplash.com/photo-1598411486624-8efc1a7284a9?w=1200&auto=format&fit=crop&q=60" class="card-img-top" alt="JBL Flip 6 Speaker">
-          </a>
-          <div class="card-body">
-            <h5 class="card-title">JBL Flip 6 Speaker</h5>
-            <div class="d-flex align-items-center mb-2"><span class="h6 mb-0 me-2">₹7,999</span><span class="badge bg-success">In stock</span></div>
-            <p class="card-text">Portable and powerful.</p>
-        </div>
-      </div>
+    <div class="d-flex align-items-center gap-2">
+      <span class="text-muted small" id="resultCount">0 products</span>
+      <select id="sortBy" class="form-select form-select-sm" style="width:auto">
+        <option value="relevance">Sort: Relevance</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="rating">Customer Rating</option>
+      </select>
     </div>
   </div>
-  
-  <script>
-    const API_BASE = 'http://localhost:3000/api';
-    const PLACEHOLDER_IMG = 'https://via.placeholder.com/600x400?text=Image+unavailable';
-    function attachImgFallback(img){
-      if(!img) return;
-      img.addEventListener('error', function(){
-        if (img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = '1';
-        img.src = PLACEHOLDER_IMG;
-        img.alt = (img.alt||'') + ' (image unavailable)';
-      });
-    }
-    document.querySelectorAll('img').forEach(attachImgFallback);
-    function getParam(name) { const url = new URL(window.location.href); return url.searchParams.get(name) || ''; }
 
-    // Submit redirects to electronics with query param
-    const searchForm = document.getElementById('searchForm');
-    const searchInput = document.getElementById('searchInput');
-    if (searchForm) {
-      searchForm.addEventListener('submit', function(e){
-        e.preventDefault();
-        const q = (searchInput.value || '').trim();
-        const url = new URL(window.location.href);
-        if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-        window.location.href = url.toString();
-      });
-    }
+  <div class="row g-4">
+    <!-- Left Sidebar Filters -->
+    <aside class="col-lg-3">
+      <div class="filter-sidebar">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold mb-0"><i class="fas fa-sliders-h me-2 text-primary"></i>Filters</h6>
+          <button id="btnReset" class="btn btn-link btn-sm p-0 text-decoration-none">Clear All</button>
+        </div>
 
-    // Helpers to get price from a card's product link
-    function priceFromCard(card){
-      try { const a = card.querySelector('a.product-link'); if(!a) return NaN; const u = new URL(a.href, window.location.href); return Number(u.searchParams.get('price')||''); } catch { return NaN; }
-    }
-    function titleFromCard(card){ const tEl = card?.querySelector('.card-title'); return (tEl? tEl.textContent : '').trim(); }
-    function inCategory(card, cat){
-      const t = titleFromCard(card).toLowerCase();
-      const kw = {
-        headphones: ['headphone','wh-','over-ear','on-ear','qc','xm'],
-        earbuds: ['earbud','airpods','buds','in-ear'],
-        speakers: ['speaker','flip','soundbar','boom','party','homepod'],
-        gaming: ['gaming','ps','xbox','nintendo','razer','corsair']
-      };
-      const list = kw[cat] || [];
-      return list.some(k => t.includes(k));
-    }
+        <div class="filter-group">
+          <div class="filter-title">Category</div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="laptop" id="catLaptop"><label class="form-check-label small" for="catLaptop">Laptops</label></div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="headphones" id="catHeadphones"><label class="form-check-label small" for="catHeadphones">Headphones</label></div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="earbuds" id="catEarbuds"><label class="form-check-label small" for="catEarbuds">Earbuds</label></div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="smartphone" id="catPhone"><label class="form-check-label small" for="catPhone">Smartphones</label></div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="speakers" id="catSpeakers"><label class="form-check-label small" for="catSpeakers">Speakers</label></div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="gaming" id="catGaming"><label class="form-check-label small" for="catGaming">Gaming &amp; Accessories</label></div>
+          <div class="form-check"><input class="form-check-input cat-filter" type="checkbox" value="watch" id="catWatch"><label class="form-check-label small" for="catWatch">Smart Watches</label></div>
+        </div>
 
-    // Filter + sort
-    function filterAndSort(){
-      const q = (getParam('q') || '').toLowerCase();
-      if (searchInput) searchInput.value = getParam('q') || '';
-      const min = Number(document.getElementById('priceMin').value||'');
-      const max = Number(document.getElementById('priceMax').value||'');
-      const sort = document.getElementById('sortBy').value;
+        <div class="filter-group">
+          <div class="filter-title">Max Price: <span id="priceRangeVal" class="text-primary">₹1,20,000</span></div>
+          <input type="range" class="form-range" id="priceRange" min="2000" max="120000" step="1000" value="120000">
+        </div>
 
-      const grid = document.getElementById('grid');
-      const cols = Array.from(grid.querySelectorAll(':scope > div'));
+        <div class="filter-group">
+          <div class="filter-title">Customer Rating</div>
+          <div class="form-check"><input class="form-check-input rating-filter" type="radio" name="rating" value="4.5" id="r45"><label class="form-check-label small" for="r45">4.5★ &amp; above</label></div>
+          <div class="form-check"><input class="form-check-input rating-filter" type="radio" name="rating" value="4.0" id="r40"><label class="form-check-label small" for="r40">4.0★ &amp; above</label></div>
+          <div class="form-check"><input class="form-check-input rating-filter" type="radio" name="rating" value="0" id="rAll" checked><label class="form-check-label small" for="rAll">All Ratings</label></div>
+        </div>
 
-      // Determine mode: category vs free-text vs deals
-      const isDeals = (q === 'deals');
-      const isCategory = ['headphones','earbuds','speakers','gaming'].includes(q);
+        <div class="filter-group">
+          <div class="filter-title">Discount</div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" id="disc20"><label class="form-check-label small" for="disc20">20% Off or more</label></div>
+        </div>
+      </div>
+    </aside>
 
-      // Show/hide based on mode + price range
-      cols.forEach(col => {
-        const card = col.querySelector('.card');
-        const titleEl = card ? card.querySelector('.card-title') : null;
-        const t = titleEl ? titleEl.textContent.toLowerCase() : '';
-        const p = priceFromCard(card);
-        let titleOk = true;
-        if (isDeals) {
-          titleOk = Number.isFinite(p) && p > 0 && p <= 10000; // simple deals heuristic
-        } else if (isCategory) {
-          titleOk = inCategory(card, q);
-        } else {
-          titleOk = !q || t.includes(q);
-        }
-        const minOk = !Number.isFinite(min) || isNaN(min) || (Number.isFinite(p) && p >= min);
-        const maxOk = !Number.isFinite(max) || isNaN(max) || (Number.isFinite(p) && p <= max);
-        col.style.display = (titleOk && minOk && maxOk) ? '' : 'none';
-      });
+    <!-- Product Grid -->
+    <main class="col-lg-9">
+      <div class="row g-3" id="grid"></div>
+      <div id="emptyState" class="text-center py-5 d-none">
+        <i class="fas fa-search fs-1 text-muted mb-3"></i>
+        <h5>No products match your filters</h5>
+        <p class="text-muted small">Try clearing filters or searching for another term.</p>
+      </div>
+    </main>
+  </div>
+</div>
 
-      // Sort visible cards by price if requested
-      if (sort === 'priceAsc' || sort === 'priceDesc'){
-        const visible = cols.filter(c => c.style.display !== 'none');
-        visible.sort((a,b)=>{
-          const pa = priceFromCard(a.querySelector('.card'));
-          const pb = priceFromCard(b.querySelector('.card'));
-          const va = Number.isFinite(pa) ? pa : Number.MAX_SAFE_INTEGER;
-          const vb = Number.isFinite(pb) ? pb : Number.MAX_SAFE_INTEGER;
-          return sort === 'priceAsc' ? (va - vb) : (vb - va);
-        });
-        visible.forEach(col => grid.appendChild(col));
+<footer class="site-footer py-4 mt-5">
+  <div class="container text-center small">
+    <div class="mb-2">© 2026 TechShop. All rights reserved.</div>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="website.html">Home</a>
+      <a href="electronics.html">Electronics</a>
+      <a href="cart.html">Cart</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const API_BASE = 'http://localhost:3000/api';
+  const CATALOG = [
+    { id: 'e1', cat: 'headphones', brand: 'Bose', title: 'Bose QuietComfort ANC Headphones', price: 24999, mrp: 32999, rating: 4.8, reviews: 890, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e2', cat: 'earbuds', brand: 'boAt', title: 'Nirvana Wireless Earbuds', price: 7999, mrp: 9999, rating: 4.5, reviews: 1240, img: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e3', cat: 'headphones', brand: 'Sony', title: 'Sony WH-1000XM5 Wireless Headphones', price: 26990, mrp: 34990, rating: 4.8, reviews: 1560, img: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e4', cat: 'speakers', brand: 'JBL', title: 'JBL Flip 6 Portable Bluetooth Speaker', price: 9499, mrp: 12999, rating: 4.6, reviews: 2150, img: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e5', cat: 'speakers', brand: 'Marshall', title: 'Marshall Emberton II Speaker', price: 14999, mrp: 17999, rating: 4.8, reviews: 430, img: 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e6', cat: 'laptop', brand: 'Apple', title: 'Apple MacBook Air M2 Laptop', price: 89999, mrp: 114900, rating: 4.9, reviews: 3420, img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e7', cat: 'laptop', brand: 'ASUS', title: 'ASUS ROG Strix Gaming Laptop', price: 94990, mrp: 119990, rating: 4.7, reviews: 520, img: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e8', cat: 'smartphone', brand: 'Samsung', title: 'Samsung Galaxy S24 5G Smartphone', price: 64999, mrp: 79999, rating: 4.7, reviews: 1840, img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e9', cat: 'gaming', brand: 'Logitech', title: 'Logitech G Pro Mechanical Keyboard', price: 8499, mrp: 11995, rating: 4.6, reviews: 640, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e10', cat: 'gaming', brand: 'Razer', title: 'Razer DeathAdder Gaming Mouse', price: 3499, mrp: 4999, rating: 4.5, reviews: 1120, img: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e11', cat: 'gaming', brand: 'HyperX', title: 'HyperX Cloud II Gaming Headset', price: 6999, mrp: 9499, rating: 4.6, reviews: 870, img: 'https://images.unsplash.com/photo-1599669454699-248893623440?w=600&auto=format&fit=crop&q=70' },
+    { id: 'e12', cat: 'watch', brand: 'Apple', title: 'Apple Watch Series 9 Smart Watch', price: 37999, mrp: 44900, rating: 4.7, reviews: 980, img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=70' }
+  ];
+
+  const params = new URLSearchParams(window.location.search);
+  let searchQuery = (params.get('q') || '').trim().toLowerCase();
+  const searchInput = document.getElementById('searchInput');
+  if (searchQuery) searchInput.value = searchQuery;
+
+  function applyFilters() {
+    const selectedCats = Array.from(document.querySelectorAll('.cat-filter:checked')).map(c => c.value);
+    const maxPrice = Number(document.getElementById('priceRange').value);
+    const minRating = Number(document.querySelector('.rating-filter:checked')?.value || 0);
+    const onlyDisc20 = document.getElementById('disc20').checked;
+    const sortBy = document.getElementById('sortBy').value;
+
+    let list = CATALOG.filter(p => {
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      if (searchQuery && searchQuery !== 'deals' && searchQuery !== 'accessories') {
+        const hay = `${p.title} ${p.brand} ${p.cat}`.toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
       }
-
-      const container = document.querySelector('.container');
-      if (container) container.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Wire up controls
-    document.getElementById('btnApplyFilters').addEventListener('click', (e)=>{ e.preventDefault(); filterAndSort(); });
-    document.getElementById('btnResetFilters').addEventListener('click', (e)=>{ e.preventDefault(); document.getElementById('priceMin').value=''; document.getElementById('priceMax').value=''; document.getElementById('sortBy').value='relevance'; filterAndSort(); });
-    // Initial
-    filterAndSort();
-
-    async function postJSON(url, payload) {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || 'Request failed');
-      return data;
-    }
-    function getCardInfo(btn) {
-      const card = btn.closest('.card');
-      const titleEl = card ? card.querySelector('.card-title') : null;
-      return { title: titleEl ? titleEl.textContent.trim() : 'Unknown Item' };
-    }
-    function flash(btn, ok = true) {
-      const orig = btn.innerHTML; btn.disabled = true;
-      btn.innerHTML = ok ? '<i class="fas fa-check me-1"></i>Added' : '<i class="fas fa-xmark me-1"></i>Failed';
-      setTimeout(()=>{ btn.disabled = false; btn.innerHTML = orig; }, 1500);
-    }
-    // Cart badge prefers backend count, falls back to localStorage
-    async function updateCartBadge(){
-      const el = document.querySelector('.header-actions .badge-count');
-      if (!el) return;
-      try {
-        const res = await fetch(API_BASE + '/cart');
-        if (res.ok) {
-          const items = await res.json();
-          el.textContent = String(Array.isArray(items) ? items.length : 0);
-          localStorage.setItem('cartCount', el.textContent);
-          return;
-        }
-      } catch {}
-      const n = Number(localStorage.getItem('cartCount') || '0');
-      el.textContent = String(n);
-    }
-    document.querySelectorAll('.btn-add-cart').forEach((btn)=>{
-      btn.addEventListener('click', async (e)=>{
-        e.preventDefault();
-        const { title } = getCardInfo(btn);
-        try { await postJSON(API_BASE + '/cart', { title }); flash(btn, true);
-          const k='cartCount'; const n=Number(localStorage.getItem(k)||'0')+1; localStorage.setItem(k,String(n)); updateCartBadge();
-        } catch { flash(btn, false); }
-      });
+      if (searchQuery === 'deals' && off < 20) return false;
+      if (selectedCats.length && !selectedCats.includes(p.cat)) return false;
+      if (p.price > maxPrice) return false;
+      if (p.rating < minRating) return false;
+      if (onlyDisc20 && off < 20) return false;
+      return true;
     });
 
-    // Enhance prices on cards based on price param
-    function enhancePrices(){
-      document.querySelectorAll('#grid .card').forEach((card)=>{
-        const a = card.querySelector('a.product-link'); const body = card.querySelector('.card-body'); if(!a||!body) return;
-        try {
-          const url = new URL(a.href, window.location.href); const p = Number(url.searchParams.get('price')||''); if(!p) return;
-          const mrp = Math.round(p*1.2); const off = Math.round(((mrp-p)/mrp)*100);
-          body.querySelectorAll('.price-row').forEach(x=>x.remove());
-          const row = document.createElement('div'); row.className='price-row mb-2';
-          row.innerHTML = `<span class="current">₹${p.toLocaleString('en-IN')}</span>
-                           <span class="mrp">₹${mrp.toLocaleString('en-IN')}</span>
-                           <span class="off">(${off}% off)</span>`;
-          const firstBtn = body.querySelector('.btn'); if(firstBtn) body.insertBefore(row, firstBtn); else body.appendChild(row);
-        } catch {}
-      });
-    }
+    if (sortBy === 'price_asc') list.sort((a, b) => a.price - b.price);
+    else if (sortBy === 'price_desc') list.sort((a, b) => b.price - a.price);
+    else if (sortBy === 'rating') list.sort((a, b) => b.rating - a.rating);
 
-    // Lazy-load images and ensure error fallback
-    document.querySelectorAll('img.card-img-top').forEach(img => { if (!img.loading) img.loading='lazy'; attachImgFallback(img); });
-    updateCartBadge();
-    enhancePrices();
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    document.getElementById('resultCount').textContent = `${list.length} products`;
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('emptyState');
+
+    if (!list.length) {
+      grid.innerHTML = '';
+      empty.classList.remove('d-none');
+      return;
+    }
+    empty.classList.add('d-none');
+    grid.innerHTML = list.map(p => {
+      const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      const link = `product.html?title=${encodeURIComponent(p.title)}&brand=${encodeURIComponent(p.brand)}&img=${encodeURIComponent(p.img)}&price=${p.price}&mrp=${p.mrp}&rating=${p.rating}`;
+      return `
+        <div class="col-6 col-md-4">
+          <div class="card product-card h-100">
+            <span class="discount-badge">-${off}%</span>
+            <button class="wishlist-btn" onclick="toggleWishlist('${p.id}', this)" title="Wishlist"><i class="far fa-heart"></i></button>
+            <a href="${link}" class="text-decoration-none"><img src="${p.img}" class="card-img-top" alt="${p.title}" loading="lazy"></a>
+            <div class="card-body d-flex flex-column">
+              <div class="brand-label">${p.brand}</div>
+              <a href="${link}" class="text-decoration-none text-dark"><h6 class="card-title mb-1 text-truncate">${p.title}</h6></a>
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="rating-pill">${p.rating} ★</span>
+                <span class="text-muted small">(${p.reviews.toLocaleString()})</span>
+              </div>
+              <div class="price-row mb-3">
+                <span class="current">₹${p.price.toLocaleString('en-IN')}</span>
+                <span class="mrp">₹${p.mrp.toLocaleString('en-IN')}</span>
+                <span class="off">${off}% off</span>
+              </div>
+              <button class="btn btn-primary btn-sm mt-auto" onclick="addToCart('${p.id}')"><i class="fas fa-cart-plus me-1"></i>Add to Cart</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  document.getElementById('priceRange').addEventListener('input', (e) => {
+    document.getElementById('priceRangeVal').textContent = `₹${Number(e.target.value).toLocaleString('en-IN')}`;
+    applyFilters();
+  });
+  document.querySelectorAll('.cat-filter, .rating-filter, #disc20, #sortBy').forEach(el => el.addEventListener('change', applyFilters));
+  document.getElementById('btnReset').addEventListener('click', () => {
+    searchQuery = '';
+    searchInput.value = '';
+    document.querySelectorAll('.cat-filter').forEach(c => c.checked = false);
+    document.getElementById('priceRange').value = 120000;
+    document.getElementById('priceRangeVal').textContent = '₹1,20,000';
+    document.getElementById('rAll').checked = true;
+    document.getElementById('disc20').checked = false;
+    document.getElementById('sortBy').value = 'relevance';
+    applyFilters();
+  });
+  document.getElementById('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    searchQuery = (searchInput.value || '').trim().toLowerCase();
+    applyFilters();
+  });
+
+  async function refreshCartCount() {
+    try {
+      const res = await fetch(`${API_BASE}/cart`);
+      if (!res.ok) return;
+      const items = await res.json();
+      const count = Array.isArray(items) ? items.reduce((s, i) => s + (i.qty || 1), 0) : 0;
+      document.getElementById('navCartCount').textContent = count;
+    } catch {}
+  }
+  async function addToCart(id) {
+    const p = CATALOG.find(x => x.id === id);
+    if (!p) return;
+    try {
+      await fetch(`${API_BASE}/cart`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: p.title, price: p.price, img: p.img, qty: 1 }) });
+      refreshCartCount();
+    } catch {}
+  }
+  async function toggleWishlist(id, btn) {
+    const p = CATALOG.find(x => x.id === id);
+    if (!p) return;
+    btn.classList.toggle('active');
+    btn.querySelector('i').classList.toggle('far');
+    btn.querySelector('i').classList.toggle('fas');
+    try {
+      await fetch(`${API_BASE}/wishlist`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: p.title, price: p.price, img: p.img }) });
+    } catch {}
+  }
+
+  document.addEventListener('error', function (e) {
+    if (e.target && e.target.tagName === 'IMG' && !e.target.dataset.svgFallback) {
+      e.target.dataset.svgFallback = '1';
+      e.target.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%23f1f5f9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2364748b' font-family='Arial,sans-serif' font-size='22'>TechShop Product</text></svg>";
+    }
+  }, true);
+
+  applyFilters();
+  refreshCartCount();
+</script>
 </body>
 </html>

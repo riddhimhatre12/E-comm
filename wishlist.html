@@ -9,12 +9,15 @@
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-  <nav class="navbar navbar-light bg-light px-3">
-    <a class="navbar-brand" href="website.html">← Back to Home</a>
-    <div class="ms-auto d-flex gap-2">
-      <button id="btnRefresh" class="btn btn-sm btn-outline-secondary"><i class="fas fa-rotate"></i> Refresh</button>
-    </div>
-  </nav>
+  <div class="header-main sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark px-3">
+      <a class="navbar-brand fw-bold" href="website.html">TechShop</a>
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <a class="btn btn-sm btn-outline-light" href="website.html"><i class="fas fa-home me-1"></i>Home</a>
+        <button id="btnRefresh" class="btn btn-sm btn-outline-light"><i class="fas fa-rotate me-1"></i>Refresh</button>
+      </div>
+    </nav>
+  </div>
   <div class="container py-4">
     <h2 class="mb-4">My Wishlist</h2>
     <div id="list" class="row g-3"></div>
@@ -22,7 +25,7 @@
   </div>
   <script>
     const API_BASE = 'http://localhost:3000/api';
-    const PLACEHOLDER_IMG = 'https://via.placeholder.com/600x400?text=Image+unavailable';
+    const PLACEHOLDER_IMG = 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=60';
     async function postJSON(url, payload) {
       const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const data = await res.json().catch(()=>({}));

@@ -3,244 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product Details</title>
+  <title>TechShop - Product Details</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
-  <div class="header-main sticky-top">
-    <nav class="navbar navbar-expand-lg navbar-dark">
-      <div class="container-fluid">
-        <a class="navbar-brand fw-bold" href="website.html">TechShop</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-3 mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="website.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="electronics.html">Electronics</a></li>
-          </ul>
-          <form id="searchForm" class="d-flex align-items-stretch search-wrap ms-lg-2 me-lg-3 my-2 my-lg-0">
-            <input id="searchInput" class="form-control" type="search" placeholder="Search for products, brands and more" aria-label="Search">
-            <button class="btn" type="submit"><i class="fas fa-search me-1"></i>Search</button>
-          </form>
-          <div class="ms-auto header-actions d-flex align-items-center gap-3">
-            <a href="wishlist.html" class="icon-link text-white text-decoration-none" title="Wishlist" aria-label="Wishlist">
-              <i class="fas fa-heart"></i>
-              <span class="d-none d-lg-inline">Wishlist</span>
-            </a>
-            <a href="cart.html" class="icon-link text-white text-decoration-none" title="Cart" aria-label="Cart">
-              <i class="fas fa-shopping-cart"></i>
-              <span class="badge-count" aria-hidden="true">0</span>
-              <span class="d-none d-lg-inline">Cart</span>
-            </a>
-            <a href="profile.html" class="icon-link text-white text-decoration-none" title="Profile" aria-label="Profile">
-              <i class="fas fa-user"></i>
-              <span class="d-none d-lg-inline">Profile</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
-    <div class="bg-dark bg-opacity-10">
-      <div class="container-fluid">
-        <div class="d-flex flex-wrap gap-3 py-2 small">
-          <a class="text-white-50 text-decoration-none" href="electronics.html?q=headphones">Headphones</a>
-          <a class="text-white-50 text-decoration-none" href="electronics.html?q=earbuds">Earbuds</a>
-          <a class="text-white-50 text-decoration-none" href="electronics.html?q=speakers">Speakers</a>
-          <a class="text-white-50 text-decoration-none" href="electronics.html?q=gaming">Gaming</a>
-          <a class="text-white-50 text-decoration-none" href="electronics.html?q=deals">Deals</a>
-        </div>
-      </div>
-    </div>
 
-    <!-- Similar Products -->
-    <div class="mt-5">
-      <div class="d-flex align-items-center justify-content-between mb-2">
-        <h4 class="mb-0">You might also like</h4>
-        <div class="d-none d-sm-flex gap-2">
-          <button id="simPrev" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Scroll left"><i class="fas fa-chevron-left"></i></button>
-          <button id="simNext" class="btn btn-outline-secondary btn-sm" type="button" aria-label="Scroll right"><i class="fas fa-chevron-right"></i></button>
-        </div>
-      </div>
-      <div id="similarWrap" class="scroll-x py-1">
-        <div id="similarRow" class="d-flex gap-3"></div>
+<header class="header-main sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="website.html">
+        <i class="fas fa-bolt text-warning"></i><span>TechShop</span>
+      </a>
+      <div class="ms-auto header-actions d-flex align-items-center gap-2">
+        <a href="electronics.html" class="icon-link text-white text-decoration-none"><i class="fas fa-th-large"></i><span class="d-none d-sm-inline">Electronics</span></a>
+        <a href="wishlist.html" class="icon-link text-white text-decoration-none"><i class="fas fa-heart"></i><span class="d-none d-sm-inline">Wishlist</span></a>
+        <a href="cart.html" class="icon-link text-white text-decoration-none"><i class="fas fa-shopping-cart"></i><span class="badge-count" id="navCartCount">0</span><span class="d-none d-sm-inline">Cart</span></a>
       </div>
     </div>
+  </nav>
+</header>
+
+<div class="container my-4">
+  <div class="mb-3">
+    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm"><i class="fas fa-arrow-left me-1"></i>Back</a>
   </div>
-  <div class="container py-5">
-    <nav aria-label="breadcrumb">
-      <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="website.html">Home</a></li>
-        <li class="breadcrumb-item"><a href="electronics.html">Electronics</a></li>
-        <li id="crumbTitle" class="breadcrumb-item active" aria-current="page">Product</li>
-      </ol>
-    </nav>
+
+  <div class="bg-white p-4 rounded-3 border shadow-soft">
     <div class="row g-4">
-      <div class="col-md-6">
-        <div class="ratio ratio-16x9 mb-3" id="videoWrap" style="display:none">
-          <iframe id="prodVideo" src="" title="Product Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <!-- Image Gallery -->
+      <div class="col-lg-5">
+        <div class="gallery-main mb-3">
+          <img id="prodImg" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80" alt="Product">
         </div>
-        
-        <img id="prodImg" src="" alt="Product" class="img-fluid rounded shadow-sm">
+        <div class="d-flex gap-2 justify-content-center" id="thumbRow"></div>
       </div>
-      <div class="col-md-6">
-        <h2 id="prodTitle" class="mb-2">Product</h2>
-        <div class="d-flex align-items-center mb-2">
-          <div class="text-warning me-3">★★★★★</div>
-          <div class="price-row">
-            <span id="prodPrice" class="current h4 mb-0"></span>
-            <span id="prodMrp" class="mrp"></span>
-            <span id="prodOff" class="off"></span>
+
+      <!-- Product Info -->
+      <div class="col-lg-7">
+        <div id="prodBrand" class="brand-label mb-1">TechShop</div>
+        <h2 id="prodTitle" class="fw-bold mb-2">Product Name</h2>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="rating-pill" id="prodRating">4.6 ★</span>
+          <span class="text-muted small">1,240+ Verified Ratings &amp; Reviews</span>
+        </div>
+
+        <div class="price-row mb-3 pb-3 border-bottom">
+          <span id="prodPrice" class="current fs-2">₹0</span>
+          <span id="prodMrp" class="mrp fs-5"></span>
+          <span id="prodOff" class="off fs-6"></span>
+        </div>
+
+        <div class="mb-3 small">
+          <div class="text-success fw-semibold mb-1"><i class="fas fa-check-circle me-1"></i>In Stock — Ready to Ship</div>
+          <div class="text-muted"><i class="fas fa-truck me-1 text-primary"></i>Free Delivery by <strong>Tomorrow</strong> • 7-Day Replacement Policy</div>
+        </div>
+
+        <!-- Quantity & Actions -->
+        <div class="d-flex flex-wrap align-items-center gap-3 my-4">
+          <div class="input-group" style="width:130px">
+            <button class="btn btn-outline-secondary" type="button" id="qtyMinus">-</button>
+            <input type="text" class="form-control text-center fw-bold" id="qtyInput" value="1" readonly>
+            <button class="btn btn-outline-secondary" type="button" id="qtyPlus">+</button>
           </div>
+          <button id="btnAddCart" class="btn btn-primary px-4"><i class="fas fa-cart-plus me-1"></i>Add to Cart</button>
+          <button id="btnBuyNow" class="btn btn-warning px-4"><i class="fas fa-bolt me-1"></i>Buy Now</button>
+          <button id="btnWishlist" class="btn btn-outline-danger"><i class="far fa-heart me-1"></i>Wishlist</button>
         </div>
-        <p id="prodDesc" class="text-muted">High quality product showcased from the catalog.</p>
-        <div class="d-flex gap-2">
-          <button id="btnAddCart" class="btn btn-primary"><i class="fas fa-cart-plus me-1"></i>Add to Cart</button>
-          <button id="btnAddWishlist" class="btn btn-outline-primary"><i class="fas fa-heart me-1"></i>Wishlist</button>
-        </div>
-        <div id="msg" class="small mt-3"></div>
+
+        <!-- Specifications -->
+        <h6 class="fw-bold mt-4 mb-2">Key Specifications</h6>
+        <table class="table table-sm table-bordered small mb-0">
+          <tbody>
+            <tr><th class="bg-light w-25">Brand</th><td id="specBrand">TechShop</td></tr>
+            <tr><th class="bg-light">Warranty</th><td>1 Year Manufacturer Warranty</td></tr>
+            <tr><th class="bg-light">In the Box</th><td>Main Unit, Charging/Connection Cable, User Manual</td></tr>
+            <tr><th class="bg-light">Country of Origin</th><td>India</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
+</div>
 
-  <script>
-    const API_BASE = 'http://localhost:3000/api';
-    const PLACEHOLDER_IMG = 'https://via.placeholder.com/800x500?text=Image+unavailable';
-    function attachImgFallback(img){
-      if(!img) return;
-      img.addEventListener('error', function(){
-        if (img.dataset.fallbackApplied) return;
-        img.dataset.fallbackApplied = '1';
-        img.src = PLACEHOLDER_IMG;
-        img.alt = (img.alt||'') + ' (image unavailable)';
-      });
-    }
-    function getParam(name) {
-      const url = new URL(window.location.href);
-      return url.searchParams.get(name) || '';
-    }
-    function money(v){ const n = Number(v); return isNaN(n) ? (v||'') : '₹' + n.toLocaleString('en-IN'); }
-    const title = decodeURIComponent(getParam('title')) || 'Product';
-    const img = getParam('img');
-    const price = getParam('price');
-    const mrpParam = getParam('mrp');
-    const video = getParam('video');
-    document.getElementById('prodTitle').textContent = title;
-    document.getElementById('crumbTitle').textContent = title;
-    const el = document.getElementById('prodImg');
-    if (el) { attachImgFallback(el); }
-    if (img) {
-      const u = decodeURIComponent(img);
-      if (el) { el.loading = 'lazy'; el.src = u; el.alt = title; }
-    } else {
-      if (el) { el.loading = 'lazy'; el.src = PLACEHOLDER_IMG; el.alt = title; }
-    }
-    if (price) {
-      const p = Number(decodeURIComponent(price));
-      document.getElementById('prodPrice').textContent = money(p);
-      const mrpEl = document.getElementById('prodMrp');
-      const offEl = document.getElementById('prodOff');
-      let mrp = mrpParam ? Number(decodeURIComponent(mrpParam)) : Math.round(p * 1.2);
-      if (mrp && mrp > p) {
-        mrpEl.textContent = money(mrp);
-        const off = Math.round(((mrp - p) / mrp) * 100);
-        offEl.textContent = `(${off}% off)`;
-      }
-    }
-    if (video) {
-      const wrap = document.getElementById('videoWrap');
-      const iframe = document.getElementById('prodVideo');
-      iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(video)}`;
-      wrap.style.display = '';
-    }
+<footer class="site-footer py-4 mt-5">
+  <div class="container text-center small">© 2026 TechShop. All rights reserved.</div>
+</footer>
 
-    const msg = document.getElementById('msg');
-    function show(ok, text) { msg.textContent = text; msg.className = 'small mt-3 ' + (ok ? 'text-success' : 'text-danger'); }
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const API_BASE = 'http://localhost:3000/api';
+  const params = new URLSearchParams(window.location.search);
+  const title = params.get('title') || 'Wireless Headphones';
+  const brand = params.get('brand') || 'TechShop';
+  const img = params.get('img') || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80';
+  const price = Number(params.get('price') || 7999);
+  const mrp = Number(params.get('mrp') || Math.round(price * 1.25));
+  const rating = params.get('rating') || '4.6';
+  const off = Math.round(((mrp - price) / mrp) * 100);
 
-    async function postJSON(url, payload) {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || 'Request failed');
-      return data;
-    }
+  document.getElementById('prodTitle').textContent = title;
+  document.getElementById('prodBrand').textContent = brand;
+  document.getElementById('specBrand').textContent = brand;
+  document.getElementById('prodRating').textContent = `${rating} ★`;
+  document.getElementById('prodPrice').textContent = `₹${price.toLocaleString('en-IN')}`;
+  document.getElementById('prodMrp').textContent = `₹${mrp.toLocaleString('en-IN')}`;
+  document.getElementById('prodOff').textContent = `(${off}% off)`;
+  document.getElementById('prodImg').src = img;
 
-    document.getElementById('btnAddCart').addEventListener('click', async () => {
-      const payload = { title, price: price? Number(decodeURIComponent(price)) : null, img: img? decodeURIComponent(img): '' };
-      try { await postJSON(API_BASE + '/cart', payload); show(true, 'Added to cart'); } catch (e) { show(false, 'Failed to add to cart'); }
-    });
-    document.getElementById('btnAddWishlist').addEventListener('click', async () => {
-      const payload = { title, price: price? Number(decodeURIComponent(price)) : null, img: img? decodeURIComponent(img): '' };
-      try { await postJSON(API_BASE + '/wishlist', payload); show(true, 'Added to wishlist'); } catch (e) { show(false, 'Failed to add to wishlist'); }
-    });
+  const thumbs = [img, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&auto=format&fit=crop&q=70', 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=70'];
+  document.getElementById('thumbRow').innerHTML = thumbs.map((t, i) => `<img src="${t}" class="gallery-thumb ${i===0?'active':''}" onclick="selectThumb(this, '${t}')" alt="Thumbnail">`).join('');
 
-    // Similar products catalog and render
-    const CATALOG = [
-      { title: 'Bose Noise Cancelling Headphones', img: 'https://m.media-amazon.com/images/G/31/img24/BAUheadphone/978x900_nosise_x_bose._SS900_QL85_FMpng_.png', price: 29999, video: 'mN7QCfLZqT8' },
-      { title: 'Nirvana Wireless Earbuds', img: 'https://m.media-amazon.com/images/G/31/img24/BAUheadphone/978x900_nirvana._SS900_QL85_.jpg', price: 8999, video: 'RC2C-lg4PaE' },
-      { title: 'Connect Pro Headset', img: 'https://m.media-amazon.com/images/G/31/img24/BAUheadphone/978X900_GIF_connect_2._CB541064204_.gif', price: 12499, video: 'UpzCuKkveTI' },
-      { title: 'Sony WH-1000XM5', img: 'https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=1200&auto=format&fit=crop&q=60', price: 34999, video: 'mN7QCfLZqT8' },
-      { title: 'Apple AirPods Pro', img: 'https://images.unsplash.com/photo-1588421357574-87938a86fa28?w=1200&auto=format&fit=crop&q=60', price: 24999, video: 'RC2C-lg4PaE' },
-      { title: 'JBL Flip 6 Speaker', img: 'https://images.unsplash.com/photo-1598411486624-8efc1a7284a9?w=1200&auto=format&fit=crop&q=60', price: 7999, video: 'UpzCuKkveTI' }
-    ];
-    function pickSimilar(base){
-      const t = base.toLowerCase();
-      const key = t.includes('ear')? 'ear' : t.includes('head')? 'head' : t.includes('speak')? 'speak' : '';
-      return CATALOG.filter(p => p.title !== base && (!key || p.title.toLowerCase().includes(key))).slice(0,4);
-    }
-    function card(p){
-      const href = `product.html?title=${encodeURIComponent(p.title)}&img=${encodeURIComponent(p.img)}&price=${encodeURIComponent(p.price)}&video=${encodeURIComponent(p.video)}&mrp=${encodeURIComponent(Math.round(p.price*1.2))}`;
-      return `
-        <div class="card h-100" style="min-width:200px;max-width:220px;">
-          <a class="product-link" href="${href}"><img src="${p.img}" class="card-img-top" alt="${p.title}" loading="lazy"></a>
-          <div class="card-body">
-            <h6 class="card-title mb-1">${p.title}</h6>
-            <div class="text-warning small mb-1">★★★★★</div>
-            <div class="price-row mb-2"><span class="current">${money(p.price)}</span><span class="mrp">${money(Math.round(p.price*1.2))}</span><span class="off">(17% off)</span></div>
-            <div class="d-grid"><a href="${href}" class="btn btn-primary btn-sm"><i class="fas fa-eye me-1"></i>View</a></div>
-          </div>
-        </div>`;
-    }
-    const simRow = document.getElementById('similarRow');
-    if(simRow){ simRow.innerHTML = pickSimilar(title).map(card).join(''); }
-    const simWrap = document.getElementById('similarWrap');
-    document.getElementById('simPrev')?.addEventListener('click', ()=>{ if(simWrap) simWrap.scrollBy({left:-300, behavior:'smooth'}); });
-    document.getElementById('simNext')?.addEventListener('click', ()=>{ if(simWrap) simWrap.scrollBy({left: 300, behavior:'smooth'}); });
+  function selectThumb(el, src) {
+    document.getElementById('prodImg').src = src;
+    document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
 
-    // Touch-swipe for similar rail
-    if (simWrap) {
-      let startX = 0; let scrollLeft = 0; let isDown = false;
-      const onDown = (e)=>{ isDown = true; startX = (e.touches? e.touches[0].pageX : e.pageX); scrollLeft = simWrap.scrollLeft; };
-      const onMove = (e)=>{ if(!isDown) return; const x = (e.touches? e.touches[0].pageX : e.pageX); const walk = (startX - x); simWrap.scrollLeft = scrollLeft + walk; };
-      const onUp = ()=>{ isDown = false; };
-      simWrap.addEventListener('mousedown', onDown);
-      simWrap.addEventListener('mousemove', onMove);
-      simWrap.addEventListener('mouseup', onUp);
-      simWrap.addEventListener('mouseleave', onUp);
-      simWrap.addEventListener('touchstart', onDown, { passive: true });
-      simWrap.addEventListener('touchmove', onMove, { passive: true });
-      simWrap.addEventListener('touchend', onUp);
-    }
+  let qty = 1;
+  document.getElementById('qtyMinus').onclick = () => { if (qty > 1) { qty--; document.getElementById('qtyInput').value = qty; } };
+  document.getElementById('qtyPlus').onclick = () => { qty++; document.getElementById('qtyInput').value = qty; };
 
-    // Search bar behavior
-    const sForm = document.getElementById('searchForm');
-    const sInput = document.getElementById('searchInput');
-    if (sForm) {
-      sForm.addEventListener('submit', function(e){ e.preventDefault(); const q = (sInput.value||'').trim(); window.location.href = 'electronics.html' + (q?('?q='+encodeURIComponent(q)):''); });
-    }
-
-    // Recently viewed tracking
+  async function refreshCartCount() {
     try {
-      const recentKey = 'recent';
-      const rec = JSON.parse(localStorage.getItem(recentKey) || '[]');
-      const entry = { title, img: decodeURIComponent(img||''), price: Number(price||0), video: video||'', ts: Date.now() };
-      const filtered = rec.filter(r => r.title !== title);
-      filtered.unshift(entry);
-      const trimmed = filtered.slice(0, 12);
-      localStorage.setItem(recentKey, JSON.stringify(trimmed));
+      const res = await fetch(`${API_BASE}/cart`);
+      if (!res.ok) return;
+      const items = await res.json();
+      document.getElementById('navCartCount').textContent = Array.isArray(items) ? items.reduce((s, i) => s + (i.qty || 1), 0) : 0;
     } catch {}
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+  }
+
+  document.getElementById('btnAddCart').onclick = async () => {
+    try {
+      await fetch(`${API_BASE}/cart`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, price, img, qty }) });
+      refreshCartCount();
+    } catch {}
+  };
+  document.getElementById('btnBuyNow').onclick = async () => {
+    await document.getElementById('btnAddCart').onclick();
+    window.location.href = 'cart.html';
+  };
+  document.getElementById('btnWishlist').onclick = async () => {
+    try {
+      await fetch(`${API_BASE}/wishlist`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title, price, img }) });
+    } catch {}
+  };
+
+  refreshCartCount();
+</script>
 </body>
 </html>
